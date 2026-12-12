@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace your-domain.com.np after the domain is registered.
+Sitemap: https://your-domain.com.np/sitemap.xml

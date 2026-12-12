@@ -1,0 +1,67 @@
+SAJILO SITE — EDIT GUIDE
+========================
+Plain HTML, CSS and JS. No build step. No dependencies.
+
+1. YOUR DETAILS AND PRICES (one file)
+   Open js/config.js. Everything below changes on every page automatically:
+   - businessName, ownerName, town
+   - whatsappNumber (digits only, with country code: 9779812345678)
+   - whatsappDisplay (how it looks: +977 9812345678)
+   - email  <-- REPLACE [ADD YOUR EMAIL] BEFORE PUBLISHING
+   - domain (used in docs; also update the canonical tags, see step 5)
+   - whatsappMessage (the pre-filled text)
+   - prices: portfolio, domainPaperwork, paidDomain, paidDomainRenewal,
+     edits, notes, training, professional
+   Do not rename the keys. Only change the text after the colon.
+
+2. PAGE TEXT
+   Open any .html file. Content is normal text between tags.
+   - Home: index.html
+   - Services: services.html
+   - Pricing: pricing.html   (table rows + FAQ)
+   - About: about.html       (bio + photo placeholder)
+   - Contact: contact.html   (form + checklist)
+   Keep headings in order (h1 once per page, then h2, h3).
+   Do not add claims, client names, results, reviews or numbers you cannot prove.
+
+3. YOUR PHOTO
+   Put a real photo in assets/ as amrit.jpg (JPG or WebP, under 150 KB, about 4:5).
+   In about.html, find the <figure class="photo-frame"> block and replace the
+   placeholder div with:
+     <img src="assets/amrit.jpg" alt="Amrit KC" width="600" height="750" loading="lazy">
+   Keep the <figcaption>.
+   If you leave the placeholder, the site still looks complete — it shows "AK".
+
+4. PUBLISH AN UPDATE (Cloudflare Pages)
+   First time:
+   - Cloudflare dashboard > Workers & Pages > Create > Pages > Upload assets.
+   - Upload the whole folder (index.html, services.html, pricing.html,
+     about.html, contact.html, css/, js/, assets/, robots.txt, sitemap.xml).
+   - Project name becomes your free *.pages.dev address.
+   Later:
+   - Open the project > Create new deployment > upload the whole folder again.
+   - Wait for "Success", then hard-refresh the site (Ctrl + F5).
+   If you use Git instead, every push to the main branch deploys automatically.
+
+5. AFTER THE DOMAIN IS REGISTERED
+   Replace "your-domain.com.np" in:
+   - <link rel="canonical"> and og:url in all five .html files
+   - robots.txt
+   - sitemap.xml
+   - the JSON-LD "url" in index.html
+   In Cloudflare Pages: Custom domains > add your domain, then follow the DNS
+   instructions. Add the www version too if you want both.
+
+6. QUICK CHECKS BEFORE YOU PUBLISH
+   - Open the browser console: any orange [PLACEHOLDER] warning must be fixed.
+   - Tap the WhatsApp button on a phone. The chat must open with your number.
+   - Submit the contact form. WhatsApp must open with the text filled in.
+   - Check the menu on a phone: it opens, closes, and Esc closes it.
+   - Check the price on every page matches config.js.
+   - No email set? The email link stays highlighted as a placeholder on purpose.
+
+7. IF SOMETHING BREAKS
+   - A blank section: check you did not delete a closing </div> or </section>.
+   - A price shows "Rs 1,500" but you changed it: clear the browser cache.
+   - WhatsApp does not open: check the number has 977 and no spaces or dashes.
+   - Keep a copy of the folder before large edits. There is no undo.
